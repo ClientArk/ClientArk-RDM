@@ -34,8 +34,13 @@ closed-source software; see the [License Agreement](LICENSE.md). Website: https:
 
 ## Getting started
 
-1. Install `ClientArk-RDM.msi` (for the current user, no administrator rights needed), or download `ClientArk.exe` and
-   run it from any folder.
+1. Install `ClientArk-RDM.msi`, or download `ClientArk.exe` and run it from any folder (no installation, no
+   administrator rights).
+   The installer is for the whole computer: it installs in `C:\Program Files\ClientArk RDM`, adds the program to the
+   Start menu and the desktop of all users, and Windows asks for administrator approval (UAC) when you choose
+   **Install**. The program itself runs without administrator rights. For a silent install, from an elevated prompt:
+   `msiexec /i ClientArk-RDM.msi /qn`. An installation of 1.0.0 made before 6 December 2026 was for one account only:
+   remove it in **Settings → Apps → Installed apps** first.
 2. Read and accept the License Agreement, shown the first time.
 3. Type the address of your PVWA, for example `https://pvwa.example.com`, and sign in.
 4. For SSH and SFTP, set your PSMP host in **Settings → PSMP**, or type it when the first SSH connection asks for it.
@@ -55,12 +60,15 @@ The version and edition are in the file itself (**Properties → Details**) and 
 
 ## Updates
 
-ClientArk RDM looks for a new version here once a day (**Settings → Updates**) and offers it in its window. A download is
-installed when the program closes, or at once with **Restart now**. It replaces the program file where it is and keeps
-its name, so shortcuts keep working.
+ClientArk RDM looks for a new version here once a day (**Settings → Updates**) and offers it in its window.
 
-Every release carries `clientark-update.json`: its version, the size and SHA-256 of its program file and its release
-notes, signed with the ClientArk release key (ECDSA P-256). The program installs only a file that matches a release
+- Installed with the MSI: the new release's installer is downloaded and checked, and **Restart now** runs it. Windows
+  asks for administrator approval, then ClientArk RDM starts again, without administrator rights.
+- The single program file: a download is installed when the program closes, or at once with **Restart now**. It
+  replaces the program file where it is and keeps its name, so shortcuts keep working.
+
+Every release carries `clientark-update.json`: its version, the size and SHA-256 of its program file and of its
+installer, and its release notes, signed with the ClientArk release key (ECDSA P-256). The program installs only a file that matches a release
 signed with that key; a file changed on its way, or an older version, is refused.
 
 Organizations that deploy new versions themselves can turn the check off for everyone: set the DWORD value
